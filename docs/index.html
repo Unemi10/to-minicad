@@ -4229,17 +4229,13 @@ let incModal = { modus: null, incidentId: null, selectie: new Set() };
 
 /* openIncidentModal(modus, incidentId)
    modus: "nieuw" | "bewerk" | "koppel" (zie het venster in de HTML) */
-function openIncidentModal(modus, incidentId, meldingId){
-
-
+function openIncidentModal(modus, incidentId){
 
     const inc = incidentId ? incidentOpId(incidentId) : null;
-    const melding = meldingId ? meldingen.find(x => x.id === meldingId && x.status === "nieuw") : null;
 
     incModal = {
         modus: modus,
         incidentId: incidentId || null,
-        meldingId: melding ? melding.id : null,
         selectie: new Set(),
         prio: inc ? prioriteitVan(inc) : 2
     };
@@ -4248,24 +4244,19 @@ function openIncidentModal(modus, incidentId, meldingId){
     const metPloegen = modus !== "bewerk";
 
     document.getElementById("incModalTitel").textContent =
-        modus === "nieuw" ? (melding ? "Nieuw incident uit melding" : "Nieuw incident") :
+        modus === "nieuw" ? "Nieuw incident" :
         modus === "bewerk" ? `Incident #${inc.nr} wijzigen` :
         `Ploeg koppelen aan #${inc.nr}`;
 
     document.getElementById("incVelden").style.display = metVelden ? "block" : "none";
 
-    document.getElementById("incPostcode").value = (modus === "bewerk") ? inc.postcode : (melding ? (melding.postcode || "") : "");
+    document.getElementById("incPostcode").value = (modus === "bewerk") ? inc.postcode : "";
     pcHintToon(document.getElementById("incPostcode"));
     document.getElementById("incOmschrijving").value = (modus === "bewerk") ? inc.omschrijving : "";
 
     const mInfo = document.getElementById("incMeldingInfo");
-    if(melding){
-        mInfo.style.display = "block";
-        mInfo.textContent = "\uD83D\uDCDE Melding van " + (melding.melder || "onbekend") + " (" + meldingTijd(melding.tijd) + "): " + (melding.tekst || "\u2014");
-    }else{
-        mInfo.style.display = "none";
-        mInfo.textContent = "";
-    }
+    mInfo.style.display = "none";
+    mInfo.textContent = "";
 
     vulIncidentChips();
     vulIncidentPrio();
@@ -4436,22 +4427,6 @@ function bewaarIncidentModal(){
 
         const nieuw = incidentMaak(postcode, omschrijving, incModal.prio);
 
-        /* Uit een burgermelding: de tekst van de burger komt in de notities,
-           en de melding is verwerkt */
-        const uitMelding = incModal.meldingId ? meldingen.find(x => x.id === incModal.meldingId && x.status === "nieuw") : null;
-
-        if(uitMelding){
-            voegNotitieToe(
-                nieuw,
-                "Melding van " + (uitMelding.melder || "onbekend") + " (" + meldingTijd(uitMelding.tijd) + "): " + (uitMelding.tekst || "\u2014"),
-                "notitie"
-            );
-            uitMelding.status = "verwerkt";
-            uitMelding.incidentId = nieuw.id;
-            bewaarMeldingen();
-            renderMeldingen();
-        }
-
         gekozen.forEach(u => incidentKoppel(nieuw, u));
 
         copiedIncident = { incidentId: nieuw.id, nr: nieuw.nr, postcode: postcode, opmerking: omschrijving };
@@ -4460,7 +4435,7 @@ function bewaarIncidentModal(){
         addLog(
             "incident",
             "Incident #" + nieuw.nr,
-            (uitMelding ? "aangemaakt uit melding" : "aangemaakt") + (postcode ? " · " + postcode : "") + (omschrijving ? " · " + omschrijving : "") +
+            "aangemaakt" + (postcode ? " · " + postcode : "") + (omschrijving ? " · " + omschrijving : "") +
             (nieuw.prioriteit === 1 ? " · prioriteit hoog" : "") +
             (gekozen.length ? " · " + gekozen.map(u => u.naam).join(", ") : "")
         );
@@ -5263,9 +5238,6 @@ function render(){
 
     /* --- Stap 7: het incidentenpaneel (en de tellers op de tabbladen) --- */
     renderIncidenten();
-    werkNoodBij();
-    werkWaarschuwingenBij();
-    try{ renderMeldingen(); }catch(e){}      /* de koppelknoppen bij meldingen volgen de open incidenten */
     try{ renderSpecialisaties(); }catch(e){}
 }
 
@@ -8082,10 +8054,6 @@ async function nieuweSessie(vanuitOpstart){
 
     logs = [];
     try{ localStorage.removeItem("dispatchLogs"); }catch(e){}
-
-    meldingen = [];
-    bewaarMeldingen();
-    renderMeldingen();
 
     bewaarIncidenten();
     saveData();
