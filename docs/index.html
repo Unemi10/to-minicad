@@ -65,52 +65,45 @@
    ===================================================================== */
 :root{
 
-    /* --- Achtergronden en randen (grijstinten) ---
-       Zelfde kleurenpalet als het LRD-portaal en Veldnotities (hun gedeelde
-       kleuren-gedeeld.css): donkere navy met goud als hoofdkleur. --- */
+    /* --- Achtergronden en randen (grijstinten) --- */
     /* Achtergrond van de hele pagina */
-    --ink:#0b0f18;
+    --ink:#0a1325;
     /* Achtergrond van de bovenbalk */
-    --header:#121a28;
+    --header:#0b1730;
     /* Achtergrond van het zijpaneel en het venster (modal) */
-    --panel:#121a28;
+    --panel:#0e1c36;
     /* Achtergrond van invoervelden en dropdowns */
-    --field:#212b3c;
+    --field:#091226;
     /* Gewone knoppen */
-    --raised:#192334;
+    --raised:#142a4d;
     /* Gewone knoppen als je er met de muis over gaat */
-    --raised-hover:#283244;
+    --raised-hover:#1b3764;
     /* Dunne scheidingslijnen */
-    --line:#283244;
+    --line:#1a2f52;
     /* Iets duidelijkere randen (velden, knoppen) */
-    --line-strong:#39445a;
+    --line-strong:#27437a;
 
     /* --- Tekstkleuren --- */
     /* Hoofdtekst */
-    --text:#e7ecf6;
+    --text:#eaf1ff;
     /* Minder belangrijke tekst (labels, tellers) */
-    --muted:#8d97ac;
+    --muted:#8da3c7;
     /* Heel zachte tekst (placeholders, footer) */
-    --faint:#5b6579;
+    --faint:#5f759a;
 
-    /* --- Hoofdkleur (gouden knoppen en focusrand) --- */
-    --primary:#d8b36a;
-    /* Lichtere tint voor hover-effecten op de hoofdkleur */
-    --primary-hover:#e8c988;
-    /* Donkere tekstkleur voor bovenop een volle --primary-achtergrond
-       (wit zou op goud te weinig contrast geven) */
-    --primary-ink:#1a1306;
+    /* --- Hoofdkleur (blauwe knoppen en focusrand) --- */
+    --primary:#2f6df6;
     /* Dezelfde kleur als losse RGB-getallen,
        zodat we er een doorzichtige versie van kunnen maken met rgba(). */
-    --primary-rgb:216,179,106;
+    --primary-rgb:47,109,246;
 
     /* --- Statuskleuren van de ploegtegels --- */
     /* Groen = beschikbaar */
-    --ok:#5fd38a;
-    --ok-rgb:95,211,138;
+    --ok:#2fcf74;
+    --ok-rgb:47,207,116;
     /* Rood = niet beschikbaar */
-    --busy:#e05f5f;
-    --busy-rgb:224,95,95;
+    --busy:#ff4d5d;
+    --busy-rgb:255,77,93;
 
     /* --- Dienstkleuren (streepje voor elke sectietitel + strip bovenaan) --- */
     /* Politie */
@@ -466,7 +459,7 @@ body.incDicht .incBadge.zichtbaar{ display:grid; }
     border:1px solid rgba(255,255,255,0.25);
 }
 
-.verplaatst{ outline:2px solid var(--primary-hover); outline-offset:-2px; }
+.verplaatst{ outline:2px solid #5a8fff; outline-offset:-2px; }
 
 body.verberg-politie #politieSection,
 body.verberg-brandweer #brandweerSection,
@@ -492,14 +485,14 @@ body.verberg-burgers #burgersSection{ display:none !important; }
     transition:background .12s;
 }
 .splitter:hover::after,
-.splitter.sleept::after{ background:var(--primary-hover); }
+.splitter.sleept::after{ background:#5a8fff; }
 .splitter.sv{ cursor:row-resize; }
 .splitter.sv::after{ width:56px; height:4px; }
 .layout > .board, .layout > .rail, .layout > .kaartPane{ position:absolute; box-sizing:border-box; }
 .dropLicht{
     position:absolute; z-index:20; pointer-events:none;
     background:rgba(90,143,255,0.28);
-    border:2px solid var(--primary-hover); border-radius:10px;
+    border:2px solid #5a8fff; border-radius:10px;
     transition:left .08s, top .08s, width .08s, height .08s;
 }
 
@@ -1019,16 +1012,16 @@ button:disabled:hover{
     border-color:var(--line-strong);
 }
 
-/* Belangrijkste knop (goud): "Ploeg toevoegen" en "Opslaan" */
+/* Belangrijkste knop (blauw): "Ploeg toevoegen" en "Opslaan" */
 .btnPrimary{
     background:var(--primary);
     border-color:var(--primary);
-    color:var(--primary-ink);
+    color:#fff;
 }
 
 .btnPrimary:hover{
-    background:var(--primary-hover);
-    border-color:var(--primary-hover);
+    background:#5a8fff;
+    border-color:#5a8fff;
 }
 
 /* De 3 knoppen in het blok "Beheer", onder elkaar */
@@ -1094,7 +1087,7 @@ button:disabled:hover{
 }
 .schakelaar.on .schakel{ background:#2fcf74; }
 .schakelaar.on .schakel::after{ transform:translateX(18px); }
-.schakelaar:focus-visible .schakel{ outline:2px solid var(--primary-hover); outline-offset:2px; }
+.schakelaar:focus-visible .schakel{ outline:2px solid #5a8fff; outline-offset:2px; }
 
 /* Verwijderknoppen (ploegen, incidenten, logboek) → roodachtig (gevaarlijke actie).
    De andere knoppen in Beheer houden de standaardkleur. */
@@ -1141,7 +1134,7 @@ button:disabled:hover{
     align-items:baseline;
     padding:7px 8px 7px 9px;
     line-height:1.35;
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid #1a2f52;
     border-left:3px solid var(--logc, #777);
     word-break:break-word;
     color:#cfcfcf;
@@ -1458,7 +1451,7 @@ body.compact .unitTimer{
 .sonDot{
     position:absolute; right:1px; bottom:1px;
     width:10px; height:10px; border-radius:50%;
-    background:#8a8f98; border:2px solid var(--panel, #121a28);
+    background:#8a8f98; border:2px solid var(--panel, #0e1c36);
     box-sizing:content-box;
 }
 .sonBtn.ok .sonDot{ background:#3ddc61; }
@@ -1599,7 +1592,7 @@ body.compact .unitTimer{
 ::-webkit-scrollbar{ width:10px; height:10px; }
 ::-webkit-scrollbar-track{ background:transparent; }
 ::-webkit-scrollbar-thumb{
-    background:var(--line-strong);
+    background:#27437a;
     border-radius:10px;
     border:2px solid transparent;
     background-clip:padding-box;
@@ -2065,7 +2058,7 @@ body.compact .unitTimer{
 }
 .undoBtn.actief{
     background:rgba(90,143,255,0.25);
-    border-color:var(--primary-hover);
+    border-color:#5a8fff;
 }
 
 /* Uitschuifpaneel rechts (logboek, ploeg toevoegen, beheer) */
@@ -2092,7 +2085,7 @@ body.ladeOpen #lade{
 /* Kleine kaartknop in de kop van een incident: gekleurd als er al een pin is */
 .incIcoon.gepind{
     background:rgba(90,143,255,0.25);
-    border-color:var(--primary-hover);
+    border-color:#5a8fff;
 }
 
 /* Knoppen onder in het incident-venster */
@@ -2368,7 +2361,7 @@ body.geenApp .alleenApp, body.geenApp #bovenBtn{ display:none !important; }
 .specContent .dialogButtons button{ min-width:110px; }
 /* Kleurverfijning: lichte weergave + chips */
 :root[data-theme="light"] .unit{ background:rgba(var(--st-rgb),0.10); border-color:rgba(var(--st-rgb),0.35); }
-:root[data-theme="light"] .incNieuwBtn{ background:var(--primary); color:var(--primary-ink); }
+:root[data-theme="light"] .incNieuwBtn{ background:var(--primary); color:#fff; }
 .specChip.over{ color:var(--text); background:color-mix(in srgb, var(--panel) 85%, transparent); }
 :root[data-theme="light"] .specChip.vol{ color:#9a5b00; }
 </style>
@@ -2397,6 +2390,7 @@ body.geenApp .alleenApp, body.geenApp #bovenBtn{ display:none !important; }
                 <span class="hint"><kbd>I</kbd> Incidenten in- of uitklappen</span>
                 <span class="hint"><kbd>N</kbd> Nieuw incident</span>
                 <span class="hint"><kbd>S</kbd> Specialisaties</span>
+                <span class="hint"><kbd>O</kbd> Observaties</span>
             </span>
         </span>
     </div>
@@ -4988,6 +4982,9 @@ function render(){
         }
 
         /* De duur staat niet meer op de tegel: die is te zien in het incidentenscherm. */
+
+        /* Module Observaties: notitieknopje op politieploegen */
+        if(window.Observaties) Observaties.tegel(unit, div);
 
         /* -----------------------------------------------------------
            LINKSKLIK = status wisselen
@@ -7683,7 +7680,7 @@ function kaartOpdracht(c){
 }
 
 /* Tekeningen op de kaart: kleuren, soorten markers en controle van wat de kaart doorgeeft */
-const KAART_KLEUREN = ["#ff6b6b", "#ffb347", "var(--primary-hover)", "#4cd08a", "#b07cff", "#ffffff"];
+const KAART_KLEUREN = ["#ff6b6b", "#ffb347", "#5a8fff", "#4cd08a", "#b07cff", "#ffffff"];
 
 const KAART_MARKERS = {
     cp: "Commandopost",
@@ -7783,10 +7780,11 @@ document.addEventListener("keydown", function(e){
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
     const isOpen = (id) => { const el = document.getElementById(id); return !!el && el.style.display === "flex"; };
-    const venstersOpen = ["dialogModal", "incidentModal", "unitModal", "specModal"].filter(isOpen);
+    const venstersOpen = ["dialogModal", "incidentModal", "unitModal", "specModal", "obsKlad", "obsForm", "obsMeer"].filter(isOpen);
 
-    /* S: het eigen venster sluit weer met dezelfde toets */
+    /* S en O: het eigen venster sluit weer met dezelfde toets */
     if(toets === "s" && venstersOpen.length === 1 && venstersOpen[0] === "specModal"){ e.preventDefault(); sluitSpecModal(); return; }
+    if(toets === "o" && venstersOpen.length === 1 && venstersOpen[0] === "obsKlad" && window.Observaties){ e.preventDefault(); Observaties.wisselOverzicht(); return; }
 
     if(venstersOpen.length) return;
 
@@ -7795,6 +7793,7 @@ document.addEventListener("keydown", function(e){
     if(toets === "i") incPaneelWissel();
     else if(toets === "n") openIncidentModal("nieuw");
     else if(toets === "s"){ openSpecModal(); }
+    else if(toets === "o"){ if(window.Observaties) Observaties.wisselOverzicht(); }
     else kaartWissel();
 });
 
@@ -8014,7 +8013,9 @@ async function nieuweSessie(vanuitOpstart){
     const aantal = incidentData.lijst.length;
     const open   = incidentData.lijst.filter(i => i.status === "open").length;
 
-    if(!aantal && !logs.length){
+    const obsAantal = window.Observaties ? Observaties.aantal() : 0;
+
+    if(!aantal && !logs.length && !obsAantal){
         if(!vanuitOpstart) showInfo("Al leeg", "Er zijn geen incidenten of logboekregels om te wissen.");
         return false;
     }
@@ -8028,6 +8029,9 @@ async function nieuweSessie(vanuitOpstart){
     );
 
     if(!ok) return false;
+
+    /* Module Observaties: waarschuwen voor notities die nog niet gekopieerd zijn */
+    if(window.Observaties && !(await Observaties.voorNieuweSessie())) return false;
 
     if(aantal){
 
@@ -8057,6 +8061,8 @@ async function nieuweSessie(vanuitOpstart){
     renderLogs();
 
     addLog("reset", "", "Nieuwe sessie gestart");
+
+    if(window.Observaties) Observaties.wis();
 
     return true;
 }
@@ -8902,6 +8908,9 @@ function syncUnits(gebruikers){
     /* key → { naam, dienst, spelers, persoon } */
     const gewenst = new Map();
 
+    /* Voor de module Observaties: wie zit er nu in het ploegenkanaal? */
+    const obsLijst = [];
+
     let inPloegen = 0;
     let inBurgers = 0;
 
@@ -8919,6 +8928,13 @@ function syncUnits(gebruikers){
 
         const { roepnummer, speler, kenmerken } = parseRadioName(g.name);
         if(!roepnummer) return;
+
+        if(inA){
+            obsLijst.push({
+                id: g.identity, naam: g.name, roepnummer: roepnummer, speler: speler,
+                ster: /\d[A-Za-z]?\s*\*/.test(String(g.name).split("|")[0])    /* "SANTO-420*" = meerijder */
+            });
+        }
 
         const dienst = dienstVoor(roepnummer, null);
 
@@ -8967,6 +8983,8 @@ function syncUnits(gebruikers){
             gewenst.set(roepnummer, item);
         }
     });
+
+    if(window.Observaties) Observaties.radioUpdate(obsLijst);
 
     let gewijzigd = false;
 
@@ -9149,7 +9167,8 @@ function syncUnits(gebruikers){
     return {
         ploegen: gewenst.size,
         inPloegenKanaal: inPloegen,
-        inBurgersKanaal: inBurgers
+        inBurgersKanaal: inBurgers,
+        inAstrid: (lijsten.get(52226) || []).length
     };
 }
 
@@ -9360,6 +9379,18 @@ function initSonoran(){
 
 
 /* =====================================================================
+   ADRES VAN DE WORKER (voor de personeelslijst van de module Observaties)
+   ===================================================================== */
+/* Personeelslijst: in de app rechtstreeks uit dit Google Sheet (CSV van het tabblad; een lijst met adressen mag ook, het eerste dat werkt wint). Verhuist de lijst
+   naar een website, pas dan enkel dit adres aan (het moet een CSV leveren met de kolommen Callsign en Naam, en eventueel Reeks). */
+const PERSONEEL_BRON = [
+    "https://docs.google.com/spreadsheets/d/1VwoB1mz14PMN8smwKIjn2VlL5oh-M-aG2a59Rh3qmE4/gviz/tq?tqx=out:csv&headers=0&sheet=POLITIE",
+    "https://docs.google.com/spreadsheets/d/1VwoB1mz14PMN8smwKIjn2VlL5oh-M-aG2a59Rh3qmE4/export?format=csv&gid=125398670"
+];   /* eerst de tabblad-naam (zoals de Worker), anders de gid-export */
+const SYNC_URL = "https://tominicad.unemi10.workers.dev";   /* adres van je Worker (zie worker.js); leeg = geen personeelslijst */
+const SYNC_TOKEN = "";                                        /* alleen invullen als je in de Worker een APP_TOKEN hebt gezet */
+
+/* =====================================================================
    OPSTARTEN
    Dit wordt één keer uitgevoerd zodra de pagina geladen is.
    ===================================================================== */
@@ -9430,6 +9461,18 @@ leesAltijdBoven();
 controleerOudeSessie();
 
 
+/* Module Observaties (aparte bestanden, zodat dit bestand klein blijft) */
+{
+    const obsCss = document.createElement("link");
+    obsCss.rel = "stylesheet";
+    obsCss.href = "observaties.css";
+    document.head.appendChild(obsCss);
+
+    const obsJs = document.createElement("script");
+    obsJs.src = "observaties.js";
+    obsJs.onerror = () => console.warn("observaties.js niet gevonden: de module Observaties is uit.");
+    document.body.appendChild(obsJs);
+}
 
 </script>
 
