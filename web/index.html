@@ -2390,7 +2390,6 @@ body.geenApp .alleenApp, body.geenApp #bovenBtn{ display:none !important; }
                 <span class="hint"><kbd>I</kbd> Incidenten in- of uitklappen</span>
                 <span class="hint"><kbd>N</kbd> Nieuw incident</span>
                 <span class="hint"><kbd>S</kbd> Specialisaties</span>
-                <span class="hint"><kbd>O</kbd> Observaties</span>
             </span>
         </span>
     </div>
@@ -4982,9 +4981,6 @@ function render(){
         }
 
         /* De duur staat niet meer op de tegel: die is te zien in het incidentenscherm. */
-
-        /* Module Observaties: notitieknopje op politieploegen */
-        if(window.Observaties) Observaties.tegel(unit, div);
 
         /* -----------------------------------------------------------
            LINKSKLIK = status wisselen
@@ -7780,11 +7776,10 @@ document.addEventListener("keydown", function(e){
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
     const isOpen = (id) => { const el = document.getElementById(id); return !!el && el.style.display === "flex"; };
-    const venstersOpen = ["dialogModal", "incidentModal", "unitModal", "specModal", "obsKlad", "obsForm", "obsMeer"].filter(isOpen);
+    const venstersOpen = ["dialogModal", "incidentModal", "unitModal", "specModal"].filter(isOpen);
 
-    /* S en O: het eigen venster sluit weer met dezelfde toets */
+    /* S: het eigen venster sluit weer met dezelfde toets */
     if(toets === "s" && venstersOpen.length === 1 && venstersOpen[0] === "specModal"){ e.preventDefault(); sluitSpecModal(); return; }
-    if(toets === "o" && venstersOpen.length === 1 && venstersOpen[0] === "obsKlad" && window.Observaties){ e.preventDefault(); Observaties.wisselOverzicht(); return; }
 
     if(venstersOpen.length) return;
 
@@ -7793,7 +7788,6 @@ document.addEventListener("keydown", function(e){
     if(toets === "i") incPaneelWissel();
     else if(toets === "n") openIncidentModal("nieuw");
     else if(toets === "s"){ openSpecModal(); }
-    else if(toets === "o"){ if(window.Observaties) Observaties.wisselOverzicht(); }
     else kaartWissel();
 });
 
@@ -8013,9 +8007,7 @@ async function nieuweSessie(vanuitOpstart){
     const aantal = incidentData.lijst.length;
     const open   = incidentData.lijst.filter(i => i.status === "open").length;
 
-    const obsAantal = window.Observaties ? Observaties.aantal() : 0;
-
-    if(!aantal && !logs.length && !obsAantal){
+    if(!aantal && !logs.length){
         if(!vanuitOpstart) showInfo("Al leeg", "Er zijn geen incidenten of logboekregels om te wissen.");
         return false;
     }
@@ -8029,9 +8021,6 @@ async function nieuweSessie(vanuitOpstart){
     );
 
     if(!ok) return false;
-
-    /* Module Observaties: waarschuwen voor notities die nog niet gekopieerd zijn */
-    if(window.Observaties && !(await Observaties.voorNieuweSessie())) return false;
 
     if(aantal){
 
@@ -8061,8 +8050,6 @@ async function nieuweSessie(vanuitOpstart){
     renderLogs();
 
     addLog("reset", "", "Nieuwe sessie gestart");
-
-    if(window.Observaties) Observaties.wis();
 
     return true;
 }
@@ -8908,9 +8895,6 @@ function syncUnits(gebruikers){
     /* key → { naam, dienst, spelers, persoon } */
     const gewenst = new Map();
 
-    /* Voor de module Observaties: wie zit er nu in het ploegenkanaal? */
-    const obsLijst = [];
-
     let inPloegen = 0;
     let inBurgers = 0;
 
@@ -8928,13 +8912,6 @@ function syncUnits(gebruikers){
 
         const { roepnummer, speler, kenmerken } = parseRadioName(g.name);
         if(!roepnummer) return;
-
-        if(inA){
-            obsLijst.push({
-                id: g.identity, naam: g.name, roepnummer: roepnummer, speler: speler,
-                ster: /\d[A-Za-z]?\s*\*/.test(String(g.name).split("|")[0])    /* "SANTO-420*" = meerijder */
-            });
-        }
 
         const dienst = dienstVoor(roepnummer, null);
 
@@ -8983,8 +8960,6 @@ function syncUnits(gebruikers){
             gewenst.set(roepnummer, item);
         }
     });
-
-    if(window.Observaties) Observaties.radioUpdate(obsLijst);
 
     let gewijzigd = false;
 
@@ -9167,8 +9142,7 @@ function syncUnits(gebruikers){
     return {
         ploegen: gewenst.size,
         inPloegenKanaal: inPloegen,
-        inBurgersKanaal: inBurgers,
-        inAstrid: (lijsten.get(52226) || []).length
+        inBurgersKanaal: inBurgers
     };
 }
 
@@ -9379,18 +9353,6 @@ function initSonoran(){
 
 
 /* =====================================================================
-   ADRES VAN DE WORKER (voor de personeelslijst van de module Observaties)
-   ===================================================================== */
-/* Personeelslijst: in de app rechtstreeks uit dit Google Sheet (CSV van het tabblad; een lijst met adressen mag ook, het eerste dat werkt wint). Verhuist de lijst
-   naar een website, pas dan enkel dit adres aan (het moet een CSV leveren met de kolommen Callsign en Naam, en eventueel Reeks). */
-const PERSONEEL_BRON = [
-    "https://docs.google.com/spreadsheets/d/1VwoB1mz14PMN8smwKIjn2VlL5oh-M-aG2a59Rh3qmE4/gviz/tq?tqx=out:csv&headers=0&sheet=POLITIE",
-    "https://docs.google.com/spreadsheets/d/1VwoB1mz14PMN8smwKIjn2VlL5oh-M-aG2a59Rh3qmE4/export?format=csv&gid=125398670"
-];   /* eerst de tabblad-naam (zoals de Worker), anders de gid-export */
-const SYNC_URL = "https://tominicad.unemi10.workers.dev";   /* adres van je Worker (zie worker.js); leeg = geen personeelslijst */
-const SYNC_TOKEN = "";                                        /* alleen invullen als je in de Worker een APP_TOKEN hebt gezet */
-
-/* =====================================================================
    OPSTARTEN
    Dit wordt één keer uitgevoerd zodra de pagina geladen is.
    ===================================================================== */
@@ -9461,18 +9423,6 @@ leesAltijdBoven();
 controleerOudeSessie();
 
 
-/* Module Observaties (aparte bestanden, zodat dit bestand klein blijft) */
-{
-    const obsCss = document.createElement("link");
-    obsCss.rel = "stylesheet";
-    obsCss.href = "observaties.css";
-    document.head.appendChild(obsCss);
-
-    const obsJs = document.createElement("script");
-    obsJs.src = "observaties.js";
-    obsJs.onerror = () => console.warn("observaties.js niet gevonden: de module Observaties is uit.");
-    document.body.appendChild(obsJs);
-}
 
 </script>
 
