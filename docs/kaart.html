@@ -2094,10 +2094,23 @@ window.addEventListener("storage", (e) => { if(e.key === "dispatchModus") locati
     /* Bij het verslepen van de grootte komen er veel resize-events: even wachten */
     let resizeTimer = null;
 
-    window.addEventListener("resize", () => {
+    function kaartHertekenen(){
+
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => { if(k.geladen) toonIncidenten(); }, 200);
-    });
+    }
+
+    window.addEventListener("resize", kaartHertekenen);
+
+    /* Dit venster zit meestal in een paneel waarvan de grootte verandert door
+       het verslepen van een scheidingslijn in index.html (geen "echte"
+       vensterresize), of doordat het paneel pas na het laden van de kaart zijn
+       uiteindelijke grootte krijgt. Een gewoon "resize"-event op dit venster
+       gaat daar niet altijd op af, dus kijk je rechtstreeks naar #box zelf. */
+    if(window.ResizeObserver){
+
+        new ResizeObserver(kaartHertekenen).observe(box);
+    }
 
     /* ---- Knoppen die enkel in het venster binnen de app horen ------------ */
 
