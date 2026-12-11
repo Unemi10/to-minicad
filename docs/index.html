@@ -65,45 +65,52 @@
    ===================================================================== */
 :root{
 
-    /* --- Achtergronden en randen (grijstinten) --- */
+    /* --- Achtergronden en randen (grijstinten) ---
+       Zelfde kleurenpalet als het LRD-portaal en Veldnotities (hun gedeelde
+       kleuren-gedeeld.css): donkere navy met goud als hoofdkleur. --- */
     /* Achtergrond van de hele pagina */
-    --ink:#0a1325;
+    --ink:#0b0f18;
     /* Achtergrond van de bovenbalk */
-    --header:#0b1730;
+    --header:#121a28;
     /* Achtergrond van het zijpaneel en het venster (modal) */
-    --panel:#0e1c36;
+    --panel:#121a28;
     /* Achtergrond van invoervelden en dropdowns */
-    --field:#091226;
+    --field:#212b3c;
     /* Gewone knoppen */
-    --raised:#142a4d;
+    --raised:#192334;
     /* Gewone knoppen als je er met de muis over gaat */
-    --raised-hover:#1b3764;
+    --raised-hover:#283244;
     /* Dunne scheidingslijnen */
-    --line:#1a2f52;
+    --line:#283244;
     /* Iets duidelijkere randen (velden, knoppen) */
-    --line-strong:#27437a;
+    --line-strong:#39445a;
 
     /* --- Tekstkleuren --- */
     /* Hoofdtekst */
-    --text:#eaf1ff;
+    --text:#e7ecf6;
     /* Minder belangrijke tekst (labels, tellers) */
-    --muted:#8da3c7;
+    --muted:#8d97ac;
     /* Heel zachte tekst (placeholders, footer) */
-    --faint:#5f759a;
+    --faint:#5b6579;
 
-    /* --- Hoofdkleur (blauwe knoppen en focusrand) --- */
-    --primary:#2f6df6;
+    /* --- Hoofdkleur (gouden knoppen en focusrand) --- */
+    --primary:#d8b36a;
+    /* Lichtere tint voor hover-effecten op de hoofdkleur */
+    --primary-hover:#e8c988;
+    /* Donkere tekstkleur voor bovenop een volle --primary-achtergrond
+       (wit zou op goud te weinig contrast geven) */
+    --primary-ink:#1a1306;
     /* Dezelfde kleur als losse RGB-getallen,
        zodat we er een doorzichtige versie van kunnen maken met rgba(). */
-    --primary-rgb:47,109,246;
+    --primary-rgb:216,179,106;
 
     /* --- Statuskleuren van de ploegtegels --- */
     /* Groen = beschikbaar */
-    --ok:#2fcf74;
-    --ok-rgb:47,207,116;
+    --ok:#5fd38a;
+    --ok-rgb:95,211,138;
     /* Rood = niet beschikbaar */
-    --busy:#ff4d5d;
-    --busy-rgb:255,77,93;
+    --busy:#e05f5f;
+    --busy-rgb:224,95,95;
 
     /* --- Dienstkleuren (streepje voor elke sectietitel + strip bovenaan) --- */
     /* Politie */
@@ -459,7 +466,7 @@ body.incDicht .incBadge.zichtbaar{ display:grid; }
     border:1px solid rgba(255,255,255,0.25);
 }
 
-.verplaatst{ outline:2px solid #5a8fff; outline-offset:-2px; }
+.verplaatst{ outline:2px solid var(--primary-hover); outline-offset:-2px; }
 
 body.verberg-politie #politieSection,
 body.verberg-brandweer #brandweerSection,
@@ -485,14 +492,14 @@ body.verberg-burgers #burgersSection{ display:none !important; }
     transition:background .12s;
 }
 .splitter:hover::after,
-.splitter.sleept::after{ background:#5a8fff; }
+.splitter.sleept::after{ background:var(--primary-hover); }
 .splitter.sv{ cursor:row-resize; }
 .splitter.sv::after{ width:56px; height:4px; }
 .layout > .board, .layout > .rail, .layout > .kaartPane{ position:absolute; box-sizing:border-box; }
 .dropLicht{
     position:absolute; z-index:20; pointer-events:none;
     background:rgba(90,143,255,0.28);
-    border:2px solid #5a8fff; border-radius:10px;
+    border:2px solid var(--primary-hover); border-radius:10px;
     transition:left .08s, top .08s, width .08s, height .08s;
 }
 
@@ -1012,16 +1019,16 @@ button:disabled:hover{
     border-color:var(--line-strong);
 }
 
-/* Belangrijkste knop (blauw): "Ploeg toevoegen" en "Opslaan" */
+/* Belangrijkste knop (goud): "Ploeg toevoegen" en "Opslaan" */
 .btnPrimary{
     background:var(--primary);
     border-color:var(--primary);
-    color:#fff;
+    color:var(--primary-ink);
 }
 
 .btnPrimary:hover{
-    background:#5a8fff;
-    border-color:#5a8fff;
+    background:var(--primary-hover);
+    border-color:var(--primary-hover);
 }
 
 /* De 3 knoppen in het blok "Beheer", onder elkaar */
@@ -1087,7 +1094,7 @@ button:disabled:hover{
 }
 .schakelaar.on .schakel{ background:#2fcf74; }
 .schakelaar.on .schakel::after{ transform:translateX(18px); }
-.schakelaar:focus-visible .schakel{ outline:2px solid #5a8fff; outline-offset:2px; }
+.schakelaar:focus-visible .schakel{ outline:2px solid var(--primary-hover); outline-offset:2px; }
 
 /* Verwijderknoppen (ploegen, incidenten, logboek) → roodachtig (gevaarlijke actie).
    De andere knoppen in Beheer houden de standaardkleur. */
@@ -1134,7 +1141,7 @@ button:disabled:hover{
     align-items:baseline;
     padding:7px 8px 7px 9px;
     line-height:1.35;
-    border-bottom:1px solid #1a2f52;
+    border-bottom:1px solid var(--line);
     border-left:3px solid var(--logc, #777);
     word-break:break-word;
     color:#cfcfcf;
@@ -1451,7 +1458,7 @@ body.compact .unitTimer{
 .sonDot{
     position:absolute; right:1px; bottom:1px;
     width:10px; height:10px; border-radius:50%;
-    background:#8a8f98; border:2px solid var(--panel, #0e1c36);
+    background:#8a8f98; border:2px solid var(--panel, #121a28);
     box-sizing:content-box;
 }
 .sonBtn.ok .sonDot{ background:#3ddc61; }
@@ -1592,7 +1599,7 @@ body.compact .unitTimer{
 ::-webkit-scrollbar{ width:10px; height:10px; }
 ::-webkit-scrollbar-track{ background:transparent; }
 ::-webkit-scrollbar-thumb{
-    background:#27437a;
+    background:var(--line-strong);
     border-radius:10px;
     border:2px solid transparent;
     background-clip:padding-box;
@@ -2058,7 +2065,7 @@ body.compact .unitTimer{
 }
 .undoBtn.actief{
     background:rgba(90,143,255,0.25);
-    border-color:#5a8fff;
+    border-color:var(--primary-hover);
 }
 
 /* Uitschuifpaneel rechts (logboek, ploeg toevoegen, beheer) */
@@ -2085,7 +2092,7 @@ body.ladeOpen #lade{
 /* Kleine kaartknop in de kop van een incident: gekleurd als er al een pin is */
 .incIcoon.gepind{
     background:rgba(90,143,255,0.25);
-    border-color:#5a8fff;
+    border-color:var(--primary-hover);
 }
 
 /* Knoppen onder in het incident-venster */
@@ -2361,7 +2368,7 @@ body.geenApp .alleenApp, body.geenApp #bovenBtn{ display:none !important; }
 .specContent .dialogButtons button{ min-width:110px; }
 /* Kleurverfijning: lichte weergave + chips */
 :root[data-theme="light"] .unit{ background:rgba(var(--st-rgb),0.10); border-color:rgba(var(--st-rgb),0.35); }
-:root[data-theme="light"] .incNieuwBtn{ background:var(--primary); color:#fff; }
+:root[data-theme="light"] .incNieuwBtn{ background:var(--primary); color:var(--primary-ink); }
 .specChip.over{ color:var(--text); background:color-mix(in srgb, var(--panel) 85%, transparent); }
 :root[data-theme="light"] .specChip.vol{ color:#9a5b00; }
 </style>
@@ -7676,7 +7683,7 @@ function kaartOpdracht(c){
 }
 
 /* Tekeningen op de kaart: kleuren, soorten markers en controle van wat de kaart doorgeeft */
-const KAART_KLEUREN = ["#ff6b6b", "#ffb347", "#5a8fff", "#4cd08a", "#b07cff", "#ffffff"];
+const KAART_KLEUREN = ["#ff6b6b", "#ffb347", "var(--primary-hover)", "#4cd08a", "#b07cff", "#ffffff"];
 
 const KAART_MARKERS = {
     cp: "Commandopost",
