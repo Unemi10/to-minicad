@@ -1,0 +1,18 @@
+# Afhankelijkheden en buildresultaten (worden opnieuw gemaakt)
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Geheimen en lokale bestanden: nooit in de repository
+.env
+.env.*
+*.key
+*.pem
+.dev.vars
+
+# Windows en editors
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
