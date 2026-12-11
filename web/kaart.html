@@ -20,13 +20,18 @@
    De kaartafbeelding is "kaart.png" (of anders "kaart.jpg") naast dit bestand.
    ===================================================================== */
 :root{
-    --bg:#070e1c;
-    --raised:#142a4d;
-    --raised-hover:#1b3764;
-    --line:#27437a;
-    --text:#eaf1ff;
-    --muted:#8da3c7;
-    --primary:#2f6df6;
+    /* Zelfde kleurenpalet als index.html (en het LRD-portaal/Veldnotities):
+       donkere navy met goud als hoofdkleur. */
+    --bg:#0b0f18;
+    --raised:#192334;
+    --raised-hover:#283244;
+    --line:#39445a;
+    --text:#e7ecf6;
+    --muted:#8d97ac;
+    --primary:#d8b36a;
+    --primary-hover:#e8c988;
+    --primary-ink:#1a1306;
+    --primary-rgb:216,179,106;
 }
 
 *{ box-sizing:border-box; }
@@ -151,8 +156,8 @@ button:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
     gap:10px;
     padding:8px 12px;
     border-radius:10px;
-    background:rgba(90,143,255,0.92);
-    color:#fff;
+    background:rgba(var(--primary-rgb),0.92);
+    color:var(--primary-ink);
     font-size:14px;
     font-weight:600;
     box-shadow:0 2px 10px rgba(0,0,0,0.5);
@@ -377,12 +382,12 @@ button:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
     display:none; position:absolute; z-index:60;
     left:50%; top:16px; transform:translateX(-50%);
     align-items:center; gap:10px; padding:10px 14px; max-width:min(92vw, 640px); flex-wrap:wrap; justify-content:center; text-align:center;
-    background:rgba(14,28,54,0.97); color:var(--text);
+    background:rgba(18,26,40,0.97); color:var(--text);
     border:1px solid var(--primary); border-radius:12px;
     box-shadow:0 6px 24px rgba(0,0,0,0.6); font-size:14px; font-weight:600;
 }
 #pinVraag button{ width:auto; height:32px; margin:0; padding:0 14px; font-size:13px; border-radius:8px; cursor:pointer; }
-#pinVraag .ja{ background:var(--primary); border-color:var(--primary); color:#fff; }
+#pinVraag .ja{ background:var(--primary); border-color:var(--primary); color:var(--primary-ink); }
 </style>
 </head>
 <body>
