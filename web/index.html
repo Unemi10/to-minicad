@@ -2112,10 +2112,11 @@ body.naslagOpen .rail #naslagPane{
 .nslZoek .nslWis{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:.95rem; padding:2px 6px; display:none; }
 .nslZoek .nslWis.tonen{ display:block; }
 
-.nslFilterrij{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; align-items:center; }
-.nslFilterrij .nslFilterlabel{ font-size:.7rem; color:var(--faint); margin-right:2px; }
+.nslFilterGroep{ display:flex; flex-wrap:wrap; gap:4px 22px; margin:0 0 10px; }
+.nslFilterrij{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; flex:1 1 200px; margin:0; }
+.nslFilterrij .nslFilterlabel{ font-size:.7rem; color:var(--faint); }
 .nslFilters{ display:flex; gap:6px; flex-wrap:wrap; }
-.nslFilters button{ background:var(--field); border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:4px 11px; font-size:.75rem; cursor:pointer; font-weight:600; }
+.nslFilters button{ display:inline-flex; align-items:center; justify-content:center; width:auto; white-space:nowrap; background:var(--field); border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:4px 11px; font-size:.75rem; cursor:pointer; font-weight:600; }
 .nslFilters button.actief{ background:var(--primary); border-color:var(--primary); color:var(--primary-ink); }
 .nslFilters.nslDiensten button.actief{ background:#6a9dd8; border-color:#6a9dd8; color:#07111e; }
 .nslFilters.nslNiveaus button[data-niveau="normaal"].actief{ background:var(--ok); border-color:var(--ok); color:#06230f; }
@@ -2676,6 +2677,7 @@ body.geenApp .alleenApp, body.geenApp #bovenBtn{ display:none !important; }
                     <button class="nslWis" id="nslWisZoek">✕</button>
                 </div>
 
+                <div class="nslFilterGroep">
                 <div class="nslFilterrij">
                     <span class="nslFilterlabel">Niveau</span>
                     <div class="nslFilters nslNiveaus" id="nslNiveauFilters">
@@ -2699,6 +2701,7 @@ body.geenApp .alleenApp, body.geenApp #bovenBtn{ display:none !important; }
                         <button data-dienst="HELI">HELI</button>
                         <button data-dienst="TO">TO</button>
                     </div>
+                </div>
                 </div>
 
                 <div class="nslTelresultaat" id="nslTelresultaat"></div>
