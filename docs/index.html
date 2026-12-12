@@ -2933,6 +2933,20 @@ body.geenApp .alleenApp, body.geenApp #bovenBtn{ display:none !important; }
                 placeholder="0000 of knooppunt (A-Z)"
                 oninput="postcodeInput(this)">
 
+            <!-- Optioneel: type uit de incidenten-naslag. Puur een hulpje tijdens het invullen —
+                 wordt NIET opgeslagen bij het incident en staat nergens op de incidentkaart.
+                 Zie nslIncTypeInput()/nslVulIncTypeOpties() helemaal onderaan het script. -->
+            <label for="incType">Type (optioneel, uit naslag)</label>
+            <input
+                type="text"
+                id="incType"
+                list="incTypeOpties"
+                autocomplete="off"
+                placeholder="Bv. Schotwonde, VKO met gewonde…"
+                oninput="nslIncTypeInput()">
+            <datalist id="incTypeOpties"></datalist>
+            <div id="incTypeHint" class="syncStatus" style="display:none"></div>
+
             <label for="incOmschrijving">Omschrijving</label>
 
             <div class="chipGroup">
@@ -4448,6 +4462,10 @@ function openIncidentModal(modus, incidentId){
     document.getElementById("incPostcode").value = (modus === "bewerk") ? inc.postcode : "";
     pcHintToon(document.getElementById("incPostcode"));
     document.getElementById("incOmschrijving").value = (modus === "bewerk") ? inc.omschrijving : "";
+
+    /* "Type (optioneel)" is puur een invulhulpje en wordt nooit bewaard — dus altijd leeg starten */
+    document.getElementById("incType").value = "";
+    nslIncTypeInput();
 
     const mInfo = document.getElementById("incMeldingInfo");
     mInfo.style.display = "none";
@@ -10054,6 +10072,47 @@ function nslZorgDatGetekendIs(){
         nslWisZoek.classList.remove("tonen");
         nslRenderIncidenten();
     });
+}
+
+/* =====================================================================
+   "Type (optioneel)" in het incidentvenster (zie incidentModal hierboven).
+   Puur een invulhulpje: zoekt de getypte naam op in NSL_INCIDENTEN en toont
+   er het niveau + de normaal benodigde diensten bij. Wordt NOOIT bewaard bij
+   het incident en staat nergens op de incidentkaart — louter ter info terwijl
+   je het venster invult.
+   ===================================================================== */
+
+/* Vult de datalist éénmalig met alle namen uit de naslag (onafhankelijk van
+   of het naslagpaneel ooit geopend is — dit veld staat in een ander venster). */
+(function nslVulIncTypeOpties(){
+    const dl = document.getElementById("incTypeOpties");
+    if(!dl) return;
+    dl.innerHTML = NSL_INCIDENTEN.map(i => `<option value="${i.naam.replace(/"/g, "&quot;")}"></option>`).join("");
+})();
+
+function nslIncTypeInput(){
+    const veld = document.getElementById("incType");
+    const hint = document.getElementById("incTypeHint");
+    if(!veld || !hint) return;
+
+    const waarde = veld.value.trim().toLowerCase();
+    const match = waarde ? NSL_INCIDENTEN.find(i => i.naam.toLowerCase() === waarde) : null;
+
+    if(!match){
+        hint.style.display = "none";
+        hint.innerHTML = "";
+        return;
+    }
+
+    const niveauKey = nslTriageNaarNiveau(match.triage);
+    hint.innerHTML = `
+        <div>${nslTagHtmlNiveau(niveauKey)}</div>
+        <div style="margin-top:7px;"><b>Diensten thuis:</b></div>
+        <div class="nslInzetpillen" style="margin-top:4px;">${nslDienstPillenHtml(match.thuis)}</div>
+        <div style="margin-top:7px;"><b>Diensten openbaar:</b></div>
+        <div class="nslInzetpillen" style="margin-top:4px;">${nslDienstPillenHtml(match.open)}</div>
+    `;
+    hint.style.display = "block";
 }
 
 </script>
